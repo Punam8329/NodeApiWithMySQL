@@ -1,0 +1,51 @@
+1. command >> npm init
+2. create file index.js / server.js  => beacuse main file mention is "index.js" in package.json
+3. Need to install nodemon, express, mysql & dotenv
+   Command >> npm install nodemon express mysql dotenv
+
+4. Update code of script in package.json
+    "scripts": {
+      "start": "nodemon node server.js"
+    },
+
+5. Run Project with command >> npm run start
+
+6. Create .env file for storing database credentials
+    Mention PORT 
+    e.g. POST=8080
+  
+7. Add .env file & use code in index.js / server.js
+   require('dotenv').config();
+
+8. Connect to database/
+    A) index.js /server.js => 
+
+        const mysql = require('mysql');
+        // create connection to database
+        const db = createMysqlConnection({
+            host: process.env.HOST,
+            user: process.env.USER ,
+            password: process.env.PASSWORD,
+            database: process.env.DATABASE 
+        });
+        
+        // check connection
+        db.connect((err), function(){
+            if(err){
+                throw err
+            }
+            console.log('Connected to database');
+        });
+
+    B) Mention credentials in .env file
+        HOST=localhost
+        USER=root
+        PASSWORD=root
+        DATABASE=project
+
+9. Install Thunder client extension in vscode
+
+10. install cors commad >> npm install cors
+
+11. run >> npm install express mysql cors dotenv
+        >> npm install multer
